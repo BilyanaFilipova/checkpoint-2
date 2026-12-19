@@ -26,7 +26,6 @@ test.describe('Login', () => {
   });
 });
 
-// Negative test case to verify that the citizen cannot proceed when the request title is shorter than 5 characters
 test.describe('New request wizard', () => {
   test('keeps the citizen on step 1 when the title is too short', async ({ page }) => {
     // Arrange - Login and open New Request
@@ -65,7 +64,6 @@ test.describe('New request wizard', () => {
 
 test.describe('My Requests', () => {
   test('shows a newly submitted request as Submitted', async ({ page }) => {
-
     // Arrange - Test data
     const title = uniqueTitle('Broken street light');
     const expectedStatus = 'Submitted';
@@ -92,11 +90,9 @@ test.describe('My Requests', () => {
 
     // Assert - Verify the request status
     await expect(rows.getByRole('cell', { name: expectedStatus, exact: true })).toBeVisible();
-
   });
 
   test('opens the details of a request from the list', async ({ page }) => {
-
     // Arrange - Test data
     const title = uniqueTitle('Broken street light');
 
@@ -131,4 +127,3 @@ test.describe('My Requests', () => {
     await expect(page.getByText(title, { exact: true })).toBeVisible();
   });
 });
-

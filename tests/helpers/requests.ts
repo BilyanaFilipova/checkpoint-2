@@ -23,12 +23,11 @@ export async function submitRequest(page: Page, title: string): Promise<void> {
   await page.getByRole('link', { name: 'New Request', exact: true }).click();
   await test.step('Step 1: Complete Basic Information', async () => {
     // Arrange - Test data
-    // Step 1: Basic Information
     const description = 'The street light is not working and needs repair to ensure pedestrian safety.';
     const category = 'Roads & Infrastructure';
     const priority = 'Low';
 
-    // Act - Step 1: Basic Information
+    // Act
     await page.getByRole('textbox', { name: 'Request Title' }).fill(title);
     await page.getByRole('textbox', { name: 'Description' }).fill(description);
     await page.getByRole('combobox').click();
@@ -41,13 +40,12 @@ export async function submitRequest(page: Page, title: string): Promise<void> {
   });
 
   await test.step('Step 2: Complete Location Details', async () => {
-    // Step 2: Location Details
     const streetAddress = '15 Vitosha Boulevard';
     const city = 'Sofia';
     const postalCode = '1000';
     const locationDescription = 'The broken street light is located near the pedestrian crossing.';
 
-    // Act - Step 2: Location Details
+    // Act
     await page.getByRole('textbox', { name: 'Street Address', exact: true }).fill(streetAddress);
     await page.getByRole('textbox', { name: 'City', exact: true }).fill(city);
     await page.getByRole('textbox', { name: 'Postal Code', exact: true }).fill(postalCode);
@@ -59,12 +57,10 @@ export async function submitRequest(page: Page, title: string): Promise<void> {
   });
 
   await test.step('Step 3: Complete Contact Information', async () => {
-    // Step 3: Contact Information
     const email = 'automation@example.com';
     const phone = '0888123456';
 
-
-    // Act - Step 3: Contact Information
+    // Act
     await page.getByRole('textbox', { name: 'Email', exact: true }).fill(email);
     await page.getByRole('textbox', { name: 'Phone', exact: true }).fill(phone);
     await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -74,7 +70,6 @@ export async function submitRequest(page: Page, title: string): Promise<void> {
   });
 
   await test.step('Step 4: Complete Additional Details', async () => {
-    // Step 4: Additional Details
     const termsCheckbox = page.getByRole('checkbox', { name: 'I agree to the terms and conditions' });
 
     await termsCheckbox.check();

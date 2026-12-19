@@ -31,7 +31,8 @@ test('the new request shows up in My Requests as Submitted', async ({ page }) =>
   await page.getByPlaceholder('Search requests', { exact: true }).fill(title);
 
   // Locate all data rows
-  const rows = page.getByRole('row').filter({ has: page.getByRole('cell')
+  const rows = page.getByRole('row').filter({
+    has: page.getByRole('cell')
   });
 
   // Assert - Exactly one request is displayed
